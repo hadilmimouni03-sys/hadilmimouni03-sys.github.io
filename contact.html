@@ -911,6 +911,8 @@ form      <a href="${contactHref}">open the contact page</a>`, 'pre'),
   const GOATCOUNTER = 'doudou';
   if (GOATCOUNTER && !/^(localhost|127\.|file:)/.test(location.hostname || 'file:')) {
     const base = 'https://' + GOATCOUNTER + '.goatcounter.com';
+    // every page reports as the same one, so a person who opens several pages is counted once per visit
+    window.goatcounter = { path: '/', title: 'Portfolio' };
     const s = document.createElement('script'); s.async = true; s.src = 'https://gc.zgo.at/count.js'; s.dataset.goatcounter = base + '/count';
     document.head.append(s);
     fetch(base + '/counter/TOTAL.json').then(r => r.ok ? r.json() : null).then(d => {
