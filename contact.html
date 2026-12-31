@@ -92,9 +92,11 @@
   .hud .tl2 { left: 22px; } .hud .tr2 { right: 22px; }
   .hud .sep { color: var(--cyan); opacity: .7; }
   .hud .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); animation: blink 1.6s infinite; }
-  .hud .cue { position: absolute; left: 22px; bottom: 14px; display: flex; align-items: center; gap: .6rem; }
-  .hud .cue::before { content: ""; width: 1px; height: 26px; background: linear-gradient(var(--cyan), transparent); animation: cue 1.8s ease-in-out infinite; }
-  @keyframes cue { 0% { transform: scaleY(0); transform-origin: top; } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
+  /* view counter: shown once the number has arrived */
+  .seen { position: absolute; left: 22px; bottom: 14px; display: flex; align-items: center; gap: .5rem; font-size: .8rem; line-height: 1; animation: fileIn .5s var(--ease) both; }
+  .seen[hidden] { display: none; }
+  .seen b { font-weight: 400; }
+  .seen svg { width: 15px; height: 15px; fill: none; stroke: var(--cyan); stroke-width: 1.8; }
 
   .hero-wrap { position: relative; }
 
@@ -914,6 +916,7 @@ form      <a href="${contactHref}">open the contact page</a>`, 'pre'),
     document.head.append(s);
     fetch(base + '/counter/TOTAL.json').then(r => r.ok ? r.json() : null).then(d => {
       if (!d || !d.count) return; const v = $('views'); v.querySelector('b').textContent = d.count; v.hidden = false;
+      const seen = $('seen'); if (seen) { seen.querySelector('b').textContent = d.count + (d.count === '1' ? ' view' : ' views'); seen.hidden = false; }
     }).catch(() => {});
   }
 })();
